@@ -1,0 +1,111 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-bg">
+    <div class="container">
+
+        <!-- ================= TOP SUMMARY CARDS ================= -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-indigo">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div>
+                        <h4>{{ resumes|length }}</h4>
+                        <p>Total Resumes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-teal">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <div>
+                        <h4>PDF Ready</h4>
+                        <p>Instant Download</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4>Secure</h4>
+                        <p>Your data is protected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HEADER ================= -->
+        <div class="dashboard-header">
+            <div>
+                <h2>Your Resumes</h2>
+                <p>Create, edit and download resumes anytime</p>
+            </div>
+
+            <a href="{{ url_for('choose_template') }}" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-plus me-2"></i>Create Resume
+            </a>
+
+            <a href="{{ url_for('upload_resume') }}"
+               class="btn btn-outline-primary btn-lg ms-3">
+                <i class="fa-solid fa-upload me-2"></i>Upload Resume
+            </a>
+
+
+        </div>
+
+        <!-- ================= RESUME CARDS ================= -->
+        <div class="row">
+            {% for resume in resumes %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="resume-card-elite">
+
+                    <div class="resume-top">
+                        <h5>{{ resume.title }}</h5>
+                        <span class="badge">{{ resume.template_name }}</span>
+                    </div>
+
+                    <p class="updated">
+                        Updated {{ resume.updated_at.strftime('%d %b %Y') }}
+                    </p>
+
+                    <div class="resume-info">
+                        <p><i class="fa-solid fa-user"></i> {{ resume.full_name }}</p>
+                        <p><i class="fa-solid fa-briefcase"></i> {{ resume.title }}</p>
+                    </div>
+
+                    <div class="resume-actions">
+                        <a href="{{ url_for('view_resume', resume_id=resume.id) }}" class="btn btn-view">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                        <a href="{{ url_for('edit_resume', resume_id=resume.id) }}" class="btn btn-edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href="{{ url_for('download_pdf', resume_id=resume.id) }}" class="btn btn-pdf">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </a>
+                        <a href="{{ url_for('delete_resume', resume_id=resume.id) }}"
+                           onclick="return confirm('Delete this resume?')"
+                           class="btn btn-delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\blueprints",
+    "\\instance",
+    "\\services",
+    "\\static",
+    "\\static\\css",
+    "\\static\\img",
+    "\\static\\js",
+    "\\templates",
+    "\\templates\\pdf"
+  ],
+  "PreviewInSolutionExplorer": false
+}

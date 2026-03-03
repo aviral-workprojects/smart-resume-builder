@@ -1,0 +1,68 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-wrap">
+    <div class="bg-shape bg1"></div>
+    <div class="bg-shape bg2"></div>
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+
+                <div class="hero-pill scroll-animate">
+                    ⚡ Build a job-ready resume in minutes
+                </div>
+
+                <h1 class="hero-heading scroll-animate scroll-left">
+                    Design <span>professional resumes</span><br>
+                    that recruiters remember
+                </h1>
+
+                <p class="hero-desc scroll-animate">
+                    Create, edit and download polished resumes using modern templates,
+                    live preview and one-click PDF export.
+                </p>
+
+                <div class="hero-actions scroll-animate">
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary px-4 py-2">
+                        Start for free
+                    </a>
+                    <a href="{{ url_for('choose_template') }}" class="btn btn-outline-primary px-4 py-2">
+                        Browse templates
+                    </a>
+                </div>
+
+                <div class="hero-meta scroll-animate">
+                    ATS-friendly • No design skills needed • Free forever
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE (FEATURE CARDS) -->
+            <div class="col-lg-6">
+                <div class="feature-stack">
+
+                    <div class="feature-card highlight scroll-animate scroll-right">
+                        <h5>10+ Resume Templates</h5>
+                        <p>Corporate, technical & creative designs</p>
+                    </div>
+
+                    <div class="feature-card scroll-animate scroll-right">
+                        <h5>Instant PDF</h5>
+                        <p>Download recruiter-ready resumes</p>
+                    </div>
+
+                    <div class="feature-card scroll-animate scroll-right">
+                        <h5>Secure & Private</h5>
+                        <p>Your data stays protected</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 520px;">
+    <div class="card p-4 shadow-sm border-0">
+
+        <h3 class="mb-2 fw-bold">Upload Existing Resume</h3>
+        <p class="text-muted mb-4">
+            Upload your resume and we’ll auto-fill the details for you.
+        </p>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              action="{{ url_for('upload_resume') }}">
+
+            <div class="mb-3">
+                <input type="file"
+                       name="resume_file"
+                       class="form-control"
+                       accept=".pdf,.doc,.docx"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fa-solid fa-upload me-2"></i>
+                Upload & Auto-Fill
+            </button>
+        </form>
+
+        <div class="mt-3 small text-muted">
+            Supported formats: <strong>PDF, DOC, DOCX</strong>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

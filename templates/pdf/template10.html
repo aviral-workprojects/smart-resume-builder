@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body style="margin:0;padding:0;background:#f4f5f7;">
+
+    <!-- PAGE -->
+    <div style="
+    max-width:820px;
+    margin:32px auto;
+    background:#ffffff;
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
+    color:#111827;
+    line-height:1.6;
+    box-shadow:0 20px 50px rgba(15,23,42,0.25);
+">
+
+        <!-- ================= EXECUTIVE HEADER ================= -->
+        <div style="
+        background:#0f172a;
+        color:#ffffff;
+        padding:36px 40px;
+    ">
+            <table width="100%">
+                <tr>
+                    <td style="vertical-align:middle;">
+                        <h1 style="
+                        margin:0;
+                        font-size:30px;
+                        font-weight:600;
+                        letter-spacing:1px;
+                    ">
+                            {{ resume.full_name or 'Your Name' }}
+                        </h1>
+
+                        <div style="
+                        margin-top:6px;
+                        font-size:14px;
+                        color:#c7d2fe;
+                        letter-spacing:0.5px;
+                    ">
+                            {{ resume.title or 'Executive Leadership Professional' }}
+                        </div>
+
+                        <div style="
+                        margin-top:10px;
+                        font-size:12px;
+                        color:#e5e7eb;
+                    ">
+                            {% if resume.email %}{{ resume.email }}{% endif %}
+                            {% if resume.phone %} | {{ resume.phone }}{% endif %}
+                            {% if resume.location %} | {{ resume.location }}{% endif %}
+                        </div>
+                    </td>
+
+                    {% if resume.profile_pic %}
+                    <td width="100" style="text-align:right;">
+                        <img src="{{ url_for('static', filename='uploads/' + resume.profile_pic, _external=True) }}"
+                             style="
+                            width:90px;
+                            height:90px;
+                            object-fit:cover;
+                            border-radius:50%;
+                            border:3px solid #ffffff;
+                         ">
+                    </td>
+                    {% endif %}
+                </tr>
+            </table>
+        </div>
+
+        <!-- ================= EXECUTIVE SUMMARY ================= -->
+        {% if resume.summary %}
+        <div style="padding:32px 40px;border-bottom:1px solid #e5e7eb;">
+            <div style="
+            font-size:15px;
+            font-weight:600;
+            letter-spacing:1px;
+            color:#0f172a;
+            margin-bottom:10px;
+        ">
+                EXECUTIVE SUMMARY
+            </div>
+            <div style="font-size:13px;color:#374151;">
+                {{ resume.summary }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <div style="padding:34px 40px;">
+
+            <!-- EXPERIENCE -->
+            {% if resume.experience %}
+            <div style="margin-bottom:32px;">
+                <div style="
+                font-size:15px;
+                font-weight:600;
+                letter-spacing:1px;
+                color:#0f172a;
+                border-bottom:2px solid #0f172a;
+                padding-bottom:6px;
+                margin-bottom:12px;
+            ">
+                    PROFESSIONAL EXPERIENCE
+                </div>
+                <div style="
+                font-size:13px;
+                color:#374151;
+                white-space:pre-line;
+            ">
+                    {{ resume.experience }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- TWO COLUMN BLOCK -->
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+
+                    <!-- LEFT -->
+                    <td width="50%" style="vertical-align:top;padding-right:24px;">
+
+                        <!-- SKILLS -->
+                        {% if resume.skills %}
+                        <div style="margin-bottom:28px;">
+                            <div style="
+                            font-size:14px;
+                            font-weight:600;
+                            letter-spacing:1px;
+                            color:#0f172a;
+                            border-bottom:1px solid #d1d5db;
+                            padding-bottom:6px;
+                            margin-bottom:10px;
+                        ">
+                                CORE COMPETENCIES
+                            </div>
+                            <div style="font-size:13px;color:#374151;">
+                                {{ resume.skills }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- EDUCATION -->
+                        {% if resume.education %}
+                        <div>
+                            <div style="
+                            font-size:14px;
+                            font-weight:600;
+                            letter-spacing:1px;
+                            color:#0f172a;
+                            border-bottom:1px solid #d1d5db;
+                            padding-bottom:6px;
+                            margin-bottom:10px;
+                        ">
+                                EDUCATION
+                            </div>
+                            <div style="
+                            font-size:13px;
+                            color:#374151;
+                            white-space:pre-line;
+                        ">
+                                {{ resume.education }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                    </td>
+
+                    <!-- RIGHT -->
+                    <td width="50%" style="vertical-align:top;padding-left:24px;">
+
+                        <!-- PROJECTS -->
+                        {% if resume.projects %}
+                        <div style="margin-bottom:28px;">
+                            <div style="
+                            font-size:14px;
+                            font-weight:600;
+                            letter-spacing:1px;
+                            color:#0f172a;
+                            border-bottom:1px solid #d1d5db;
+                            padding-bottom:6px;
+                            margin-bottom:10px;
+                        ">
+                                KEY INITIATIVES
+                            </div>
+                            <div style="
+                            font-size:13px;
+                            color:#374151;
+                            white-space:pre-line;
+                        ">
+                                {{ resume.projects }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- CERTIFICATIONS -->
+                        {% if resume.certifications %}
+                        <div>
+                            <div style="
+                            font-size:14px;
+                            font-weight:600;
+                            letter-spacing:1px;
+                            color:#0f172a;
+                            border-bottom:1px solid #d1d5db;
+                            padding-bottom:6px;
+                            margin-bottom:10px;
+                        ">
+                                CERTIFICATIONS
+                            </div>
+                            <div style="
+                            font-size:13px;
+                            color:#374151;
+                            white-space:pre-line;
+                        ">
+                                {{ resume.certifications }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

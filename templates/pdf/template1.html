@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body style="
+    margin:0;
+    padding:0;
+    background:#f3f4f6;
+">
+
+    <!-- PAGE WRAPPER -->
+    <div style="
+    max-width:800px;
+    margin:30px auto;
+    background:#ffffff;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#111827;
+    line-height:1.55;
+    box-shadow:0 18px 40px rgba(15,23,42,0.18);
+    border-radius:10px;
+    overflow:hidden;
+">
+
+        <!-- HEADER -->
+        <div style="
+        padding:26px 32px;
+        border-bottom:2px solid #e5e7eb;
+    ">
+            <table width="100%">
+                <tr>
+                    <td style="vertical-align:middle;">
+                        <h1 style="
+                        margin:0;
+                        font-size:26px;
+                        font-weight:700;
+                        letter-spacing:0.5px;
+                    ">
+                            {{ resume.full_name or 'Your Name' }}
+                        </h1>
+
+                        <div style="
+                        margin-top:4px;
+                        font-size:13px;
+                        color:#374151;
+                        font-weight:600;
+                    ">
+                            {{ resume.title or 'Professional Title' }}
+                        </div>
+
+                        <div style="
+                        margin-top:6px;
+                        font-size:11px;
+                        color:#6b7280;
+                    ">
+                            {% if resume.email %}{{ resume.email }}{% endif %}
+                            {% if resume.phone %} | {{ resume.phone }}{% endif %}
+                            {% if resume.location %} | {{ resume.location }}{% endif %}
+                        </div>
+                    </td>
+
+                    {% if resume.profile_pic %}
+                    <td width="90" style="text-align:right;">
+                        <img src="{{ url_for('static', filename='uploads/' + resume.profile_pic, _external=True) }}"
+                             style="
+                            width:80px;
+                            height:80px;
+                            object-fit:cover;
+                            border-radius:50%;
+                            border:2px solid #e5e7eb;
+                         ">
+                    </td>
+                    {% endif %}
+                </tr>
+            </table>
+        </div>
+
+        <!-- CONTENT -->
+        <div style="padding:28px 32px;">
+
+            <!-- SUMMARY -->
+            {% if resume.summary %}
+            <div style="margin-bottom:22px;">
+                <div style="
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1px;
+                color:#1d4ed8;
+                border-bottom:2px solid #dbeafe;
+                padding-bottom:4px;
+                margin-bottom:8px;
+            ">
+                    PROFESSIONAL SUMMARY
+                </div>
+                <div style="font-size:12px;color:#374151;">
+                    {{ resume.summary }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- SKILLS -->
+            {% if resume.skills %}
+            <div style="margin-bottom:22px;">
+                <div style="
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1px;
+                color:#1d4ed8;
+                border-bottom:2px solid #dbeafe;
+                padding-bottom:4px;
+                margin-bottom:8px;
+            ">
+                    SKILLS
+                </div>
+                <div style="font-size:12px;color:#374151;">
+                    {{ resume.skills }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- EXPERIENCE -->
+            {% if resume.experience %}
+            <div style="margin-bottom:22px;">
+                <div style="
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1px;
+                color:#1d4ed8;
+                border-bottom:2px solid #dbeafe;
+                padding-bottom:4px;
+                margin-bottom:8px;
+            ">
+                    EXPERIENCE
+                </div>
+                <div style="
+                font-size:12px;
+                color:#374151;
+                white-space:pre-line;
+            ">
+                    {{ resume.experience }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- EDUCATION -->
+            {% if resume.education %}
+            <div style="margin-bottom:22px;">
+                <div style="
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1px;
+                color:#1d4ed8;
+                border-bottom:2px solid #dbeafe;
+                padding-bottom:4px;
+                margin-bottom:8px;
+            ">
+                    EDUCATION
+                </div>
+                <div style="
+                font-size:12px;
+                color:#374151;
+                white-space:pre-line;
+            ">
+                    {{ resume.education }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- PROJECTS -->
+            {% if resume.projects %}
+            <div style="margin-bottom:22px;">
+                <div style="
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1px;
+                color:#1d4ed8;
+                border-bottom:2px solid #dbeafe;
+                padding-bottom:4px;
+                margin-bottom:8px;
+            ">
+                    PROJECTS
+                </div>
+                <div style="
+                font-size:12px;
+                color:#374151;
+                white-space:pre-line;
+            ">
+                    {{ resume.projects }}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- CERTIFICATIONS -->
+            {% if resume.certifications %}
+            <div>
+                <div style="
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1px;
+                color:#1d4ed8;
+                border-bottom:2px solid #dbeafe;
+                padding-bottom:4px;
+                margin-bottom:8px;
+            ">
+                    CERTIFICATIONS
+                </div>
+                <div style="
+                font-size:12px;
+                color:#374151;
+                white-space:pre-line;
+            ">
+                    {{ resume.certifications }}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

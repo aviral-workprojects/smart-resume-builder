@@ -1,0 +1,105 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= TOP BAR ================= -->
+<div class="resume-top-bar">
+    <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="mb-1">{{ resume.title }}</h2>
+            <p class="text-muted mb-0">
+                {{ resume.full_name }} · {{ templates[resume.template_name].label }}
+            </p>
+        </div>
+
+        <div class="top-actions d-flex gap-2">
+            <a href="{{ url_for('edit_resume', resume_id=resume.id) }}"
+               class="btn btn-outline-primary">
+                ✏ Edit
+            </a>
+
+            <a href="{{ url_for('download_pdf', resume_id=resume.id) }}"
+               class="btn btn-success">
+                ⬇ Download PDF
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MAIN VIEW ================= -->
+<div class="resume-view-bg">
+    <div class="container-fluid px-4">
+        <div class="row mt-4">
+
+            <!-- ========== LEFT: TEMPLATE SELECTOR ========== -->
+            <div class="col-lg-3">
+                <div class="template-panel">
+                    <h5>Select Template</h5>
+
+                    <form method="post">
+                        {% for key, meta in templates.items() %}
+                        <label class="template-option">
+                            <input type="radio"
+                                   name="templatename"
+                                   value="{{ key }}"
+                                   {% if resume.template_name == key %}checked{% endif %}
+                                   onchange="this.form.submit()">
+                            <div>
+                                <strong>{{ meta.label }}</strong><br>
+                                <small class="text-muted">{{ meta.desc }}</small>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </form>
+
+                    <p class="template-note">
+                        Changing template will not affect resume content.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========== RIGHT: RESUME PREVIEW ========== -->
+            <div class="col-lg-9">
+
+                <div class="preview-header d-flex justify-content-between mb-3">
+                    <h5>Resume Preview</h5>
+                    <button class="btn btn-outline-primary"
+                            onclick="enterPreview()">
+                        ⛶ Fullscreen
+                    </button>
+                </div>
+
+                <div class="resume-preview-wrapper" id="resumePreview">
+
+                    <!-- EXIT -->
+                    <button class="exit-preview-btn"
+                            onclick="exitPreview()">
+                        ✕ Exit
+                    </button>
+
+                    {% include "pdf/" ~ resume.template_name ~ ".html" %}
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= FULLSCREEN LOGIC ================= -->
+<script>
+    function enterPreview() {
+        document.body.classList.add("preview-mode");
+    }
+
+    function exitPreview() {
+        document.body.classList.remove("preview-mode");
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            exitPreview();
+        }
+    });
+</script>
+
+{% endblock %}

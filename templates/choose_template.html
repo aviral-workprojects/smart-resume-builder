@@ -1,0 +1,48 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-bg">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Choose Your Resume Template</h2>
+            <p class="text-muted">
+                Select a professional design that matches your career goals
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for key, meta in templates.items() %}
+            <div class="col-lg-4 col-md-6">
+
+                <div class="resume-card-elite h-100">
+
+                    <!-- TEMPLATE PREVIEW (RESTORED ✅) -->
+                    <div class="resume-preview-thumb mb-3">
+                        <iframe src="{{ url_for('preview_template', template_name=key) }}"
+                                scrolling="no">
+                        </iframe>
+                    </div>
+
+                    <!-- TEMPLATE NAME -->
+                    <h5 class="fw-bold mb-1">{{ meta.label }}</h5>
+                    <p class="text-muted small mb-3">{{ meta.desc }}</p>
+
+                    <!-- ACTION -->
+                    <a href="{{ url_for('new_resume', template_name=key) }}"
+                       class="btn btn-primary w-100">
+                        + Use This Template
+                    </a>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
